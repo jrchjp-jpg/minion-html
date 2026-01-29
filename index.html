@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pink Minion หิมะตก ❄️🩷</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    /* หิมะตก */
+    .snowflake {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 5px rgba(255,255,255,0.8);
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .minion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 240px;
+      height: 340px;
+      z-index: 10;
+    }
+
+    /* หัวกลมสีชมพู */
+    .head {
+      width: 200px;
+      height: 200px;
+      background: #ff9ec1;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 20px;
+      border: 5px solid #000;
+      box-shadow: inset 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    /* ตา (สองตาแบบน่ารัก) */
+    .eyes {
+      position: absolute;
+      top: 55px;
+      left: 40px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .eye {
+      width: 65px;
+      height: 75px;
+      background: white;
+      border-radius: 50%;
+      border: 6px solid #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pupil {
+      width: 30px;
+      height: 30px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 22px;
+      left: 17px;
+      box-shadow: inset 0 0 12px #222;
+    }
+
+    /* ปากยิ้มสีชมพูเข้ม */
+    .mouth {
+      width: 110px;
+      height: 55px;
+      border: 6px solid #000;
+      border-top: none;
+      border-radius: 0 0 90px 90px;
+      position: absolute;
+      top: 125px;
+      left: 65px;
+      background: #ff6b81;
+    }
+
+    /* ผม 3 เส้น */
+    .hair {
+      position: absolute;
+      top: -25px;
+      left: 70px;
+      width: 100px;
+      height: 70px;
+    }
+
+    .hair span {
+      position: absolute;
+      width: 22px;
+      height: 65px;
+      background: #000;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .hair span:nth-child(1) { left: 10px; transform: rotate(-25deg); }
+    .hair span:nth-child(2) { left: 45px; height: 75px; }
+    .hair span:nth-child(3) { left: 80px; transform: rotate(25deg); }
+
+    /* ร่างกาย + เอี๊ยมสีชมพู */
+    .body {
+      width: 200px;
+      height: 180px;
+      background: #ffb3d9;
+      position: absolute;
+      top: 160px;
+      left: 20px;
+      border: 5px solid #000;
+      border-radius: 50px 50px 0 0;
+    }
+
+    .overalls {
+      position: absolute;
+      top: 35px;
+      left: 35px;
+      width: 130px;
+      height: 110px;
+      background: #ff9ec1;
+      border: 5px solid #000;
+    }
+
+    .pocket {
+      width: 70px;
+      height: 70px;
+      background: #ff85c0;
+      border: 5px solid #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 20px;
+      left: 30px;
+    }
+
+    /* โลโก้ G สีขาว */
+    .g-logo {
+      position: absolute;
+      top: 38px;
+      left: 50px;
+      font-size: 45px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    /* แขน */
+    .arm {
+      width: 55px;
+      height: 110px;
+      background: #ff9ec1;
+      border: 5px solid #000;
+      position: absolute;
+      top: 180px;
+      border-radius: 28px;
+    }
+
+    .arm.left  { left: -25px; transform: rotate(25deg); }
+    .arm.right { right: -25px; transform: rotate(-25deg); }
+
+    /* ขา + รองเท้า */
+    .legs {
+      position: absolute;
+      bottom: -15px;
+      left: 45px;
+      display: flex;
+      gap: 45px;
+    }
+
+    .leg {
+      width: 55px;
+      height: 90px;
+      background: #ffb3d9;
+      border: 5px solid #000;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .shoe {
+      width: 75px;
+      height: 35px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -18px;
+      left: -10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- มินเนี่ยน -->
+  <div class="minion">
+    <div class="head">
+      <div class="eyes">
+        <div class="eye"><div class="pupil"></div></div>
+        <div class="eye"><div class="pupil"></div></div>
+      </div>
+      <div class="mouth"></div>
+    </div>
+
+    <div class="hair">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="body">
+      <div class="overalls">
+        <div class="pocket"></div>
+        <div class="g-logo">G</div>
+      </div>
+    </div>
+
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+
+    <div class="legs">
+      <div class="leg"><div class="shoe"></div></div>
+      <div class="leg"><div class="shoe"></div></div>
+    </div>
+  </div>
+
+  <!-- หิมะตก -->
+  <script>
+    function createSnowflake() {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+
+      // ขนาดและความเร็วสุ่ม
+      const size = Math.random() * 6 + 4;
+      snowflake.style.width = `${size}px`;
+      snowflake.style.height = `${size}px`;
+
+      // ตำแหน่งเริ่มต้นสุ่มด้านบน
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.top = '-10px';
+
+      // ความเร็วและระยะเวลาตกสุ่ม
+      const duration = Math.random() * 10 + 8; // 8-18 วินาที
+      snowflake.style.animationDuration = `${duration}s`;
+
+      // ความล่าช้าเริ่มต้นสุ่ม
+      snowflake.style.animationDelay = Math.random() * 5 + 's';
+
+      // ความโปร่งใสและการ
